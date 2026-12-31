@@ -1,26 +1,51 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+}
+
+@theme {
+  --color-bg: #101214;
+  --color-surface: #191c20;
+  --color-line: #30363d;
+  --color-text: #e8eaed;
+  --color-muted: #a0a9b3;
+  --color-accent: #f2a900;
+  --color-danger: #ff8a80;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    background: var(--color-bg);
+    color: var(--color-text);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .btn {
+    @apply inline-flex min-h-10 cursor-pointer items-center justify-center rounded border border-line px-4 py-2 text-sm font-medium hover:border-muted;
+  }
+  .btn-main {
+    @apply border-accent bg-accent text-bg hover:border-text;
+  }
+  .btn-danger {
+    @apply text-danger;
+  }
+  .input {
+    @apply block min-h-10 w-full rounded border border-line bg-bg px-3 py-2 text-base;
+  }
+  .panel {
+    @apply rounded border border-line bg-surface p-4 sm:p-6;
+  }
+  .link {
+    @apply underline decoration-line underline-offset-4 hover:decoration-accent;
+  }
 }
